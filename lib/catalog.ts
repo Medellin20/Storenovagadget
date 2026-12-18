@@ -1,3 +1,4 @@
+import { italianText } from "@/lib/italian";
 import "server-only";
 import { demoProducts } from "@/lib/catalog-demo";
 import { hasSupabaseServerConfig } from "@/lib/supabase/env";
@@ -11,11 +12,11 @@ function mapProduct(row: Record<string, unknown>): Product {
   const category = row.categories as { slug?: string; name?: string } | null;
   const variants = (row.product_variants as Record<string, unknown>[] | null) ?? [];
   return {
-    id: String(row.id), slug: String(row.slug), name: String(row.name), subtitle: String(row.subtitle ?? ""), description: String(row.description ?? ""),
+    id: String(row.id), slug: String(row.slug), name: italianText(String(row.name)), subtitle: italianText(String(row.subtitle ?? "")), description: italianText(String(row.description ?? "")),
     price: Number(row.price), compareAtPrice: row.compare_at_price == null ? null : Number(row.compare_at_price), imageUrl: String(row.image_url ?? "/images/iphone-16-pro.png"),
     categorySlug: String(category?.slug ?? "accessoires"), categoryName: categoryDisplayName(category?.slug, category?.name), featured: Boolean(row.featured),
     stock: variants.reduce((sum, variant) => sum + Number(variant.stock ?? 0), 0), badge: null,
-    variants: variants.map((variant) => ({ id: String(variant.id), name: String(variant.name), value: String(variant.value), priceDelta: Number(variant.price_delta ?? 0), stock: Number(variant.stock ?? 0), sku: variant.sku ? String(variant.sku) : undefined })),
+    variants: variants.map((variant) => ({ id: String(variant.id), name: italianText(String(variant.name)), value: italianText(String(variant.value)), priceDelta: Number(variant.price_delta ?? 0), stock: Number(variant.stock ?? 0), sku: variant.sku ? String(variant.sku) : undefined })),
   };
 }
 
@@ -25,7 +26,7 @@ export async function getProducts(options: { includeInactive?: boolean } = {}): 
   let query = client.from("products").select(selection).order("featured", { ascending: false }).order("created_at", { ascending: false });
   if (!options.includeInactive) query = query.eq("active", true);
   const { data, error } = await query;
-  if (error) throw new Error(`Impossible de charger le catalogue : ${error.message}`);
+  if (error) throw new Error(`Impossibile caricare il catalogo: ${error.message}`);
   return (data ?? []).map((row) => mapProduct(row as unknown as Record<string, unknown>));
 }
 

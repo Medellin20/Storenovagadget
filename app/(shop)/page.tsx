@@ -12,7 +12,7 @@ export default async function HomePage() {
     <FeaturedProducts products={products} />
     <PromoFeature product={featured} />
     <section className="page-shell pb-20 pt-4">
-      <div className="rounded-[22px] border border-black/[.045] bg-white p-6 sm:flex sm:items-center sm:justify-between sm:p-9"><div><p className="eyebrow">Une expérience plus simple</p><h2 className="font-display mt-3 text-2xl font-extrabold tracking-[-.05em]">Un doute avant de choisir ?</h2><p className="mt-2 max-w-xl text-sm text-muted">Notre équipe est là pour vous aider à trouver le produit qui vous correspond.</p></div><a href={`mailto:${settings.supportEmail}`} className="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-xs font-bold transition hover:border-brand hover:text-brand sm:mt-0">Parler à l’équipe <span aria-hidden="true">↗</span></a></div>
+      <div className="rounded-[22px] border border-black/[.045] bg-white p-6 sm:flex sm:items-center sm:justify-between sm:p-9"><div><p className="eyebrow">Un’esperienza più semplice</p><h2 className="font-display mt-3 text-2xl font-extrabold tracking-[-.05em]">Hai dubbi su cosa scegliere?</h2><p className="mt-2 max-w-xl text-sm text-muted">Il nostro team ti aiuterà a trovare il prodotto adatto a te.</p></div><a href={`mailto:${settings.supportEmail}`} className="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-xs font-bold transition hover:border-brand hover:text-brand sm:mt-0">Contatta il team <span aria-hidden="true">↗</span></a></div>
     </section>
   </>;
 }

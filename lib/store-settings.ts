@@ -1,10 +1,11 @@
+import { italianText } from "@/lib/italian";
 import "server-only";
 import { paymentSettingsSchema } from "@/lib/payment-settings";
 import { hasSupabaseServerConfig } from "@/lib/supabase/env";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 
 export type StoreSettings = { storeName: string; announcement: string; supportEmail: string };
-const defaults: StoreSettings = { storeName: "Nova", announcement: "La sélection du moment, à prix léger.", supportEmail: "bonjour@nova.example" };
+const defaults: StoreSettings = { storeName: "Nova", announcement: "Le offerte del momento a piccoli prezzi.", supportEmail: "bonjour@nova.example" };
 
 export async function getStoreSettings(): Promise<StoreSettings> {
   if (!hasSupabaseServerConfig()) return defaults;
@@ -18,7 +19,7 @@ export async function getStoreSettings(): Promise<StoreSettings> {
     };
     return {
       storeName: readString("store_name", defaults.storeName),
-      announcement: readString("announcement", defaults.announcement),
+      announcement: italianText(readString("announcement", defaults.announcement)),
       supportEmail: readString("support_email", defaults.supportEmail),
     };
   } catch { return defaults; }

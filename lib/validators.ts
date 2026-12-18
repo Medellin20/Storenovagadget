@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+z.config(z.locales.it());
+
 export const customerSchema = z.object({
   full_name: z.string().trim().min(2).max(120),
   email: z.email().max(254),
@@ -7,14 +9,16 @@ export const customerSchema = z.object({
   address: z.string().trim().min(3).max(180),
   postal_code: z.string().trim().min(2).max(20),
   city: z.string().trim().min(2).max(100),
-  country: z.string().trim().min(2).max(80).default("France"),
+  country: z.string().trim().min(2).max(80).default("Italia"),
+}).refine(({ country, postal_code }) => !/^(italia|italy|it)$/i.test(country) || /^\d{5}$/.test(postal_code), {
+  path: ["postal_code"], message: "Inserisci un CAP italiano di 5 cifre.",
 });
 
 export const checkoutSchema = z.object({
   customer: customerSchema,
   items: z.array(z.object({ variantId: z.uuid(), quantity: z.number().int().min(1).max(20) })).min(1).max(30),
   promoCode: z.string().trim().max(40).optional(),
-}).refine((value) => new Set(value.items.map((item) => item.variantId)).size === value.items.length, { message: "Les variantes doivent être uniques dans le panier." });
+}).refine((value) => new Set(value.items.map((item) => item.variantId)).size === value.items.length, { message: "Ogni variante può comparire una sola volta nel carrello." });
 
 const variantInputSchema = z.object({
   name: z.string().trim().min(1).max(60),

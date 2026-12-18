@@ -37,7 +37,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         <p className="mt-1 line-clamp-1 text-xs text-muted">{product.subtitle}</p>
         <div className="mt-auto flex items-end justify-between gap-2 pt-4">
           <div><p className="text-[15px] font-extrabold tabular-nums text-ink">{formatPrice(price)}</p>{product.compareAtPrice && product.compareAtPrice > price && <p className="mt-0.5 text-[11px] text-[#a7a9b0] line-through">{formatPrice(product.compareAtPrice)}</p>}</div>
-          <button type="button" onClick={addToCart} disabled={!firstVariant || product.stock <= 0} aria-label={`Ajouter ${product.name} au panier`} className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ede4f5] text-ink transition hover:bg-brand hover:text-white disabled:cursor-not-allowed disabled:opacity-40">{added ? <Check size={17} /> : <Plus size={17} />}</button>
+          <button type="button" onClick={addToCart} disabled={!firstVariant || product.stock <= 0} aria-label={`Aggiungi ${product.name} al carrello`} className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ede4f5] text-ink transition hover:bg-brand hover:text-white disabled:cursor-not-allowed disabled:opacity-40">{added ? <Check size={17} /> : <Plus size={17} />}</button>
         </div>
       </div>
     </article>

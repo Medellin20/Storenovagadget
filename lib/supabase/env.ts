@@ -9,6 +9,6 @@ export function hasSupabaseServerConfig(): boolean {
 export function supabasePublicConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) throw new Error("La configuration Supabase publique est incomplète.");
+  if (!url || !anonKey) throw new Error("Configurazione pubblica di Supabase incompleta.");
   return { url, anonKey };
 }

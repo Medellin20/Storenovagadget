@@ -85,7 +85,7 @@ create table if not exists public.customers (
   address text not null,
   postal_code text not null,
   city text not null,
-  country text not null default 'France',
+  country text not null default 'Italia',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -209,7 +209,7 @@ begin
   customer_address := trim(coalesce(p_customer->>'address', ''));
   customer_postal := trim(coalesce(p_customer->>'postal_code', ''));
   customer_city := trim(coalesce(p_customer->>'city', ''));
-  customer_country := coalesce(nullif(trim(p_customer->>'country'), ''), 'France');
+  customer_country := coalesce(nullif(trim(p_customer->>'country'), ''), 'Italia');
 
   if length(customer_name) < 2 or length(customer_name) > 120 then raise exception 'invalid_customer_name'; end if;
   if customer_email !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$' then raise exception 'invalid_customer_email'; end if;
@@ -273,21 +273,21 @@ revoke all on function public.place_order(jsonb, jsonb, text) from public, anon,
 grant execute on function public.place_order(jsonb, jsonb, text) to service_role;
 
 insert into public.categories (slug, name, description, sort_order) values
-  ('smartphones', 'iPhone', 'Les essentiels du quotidien, bien choisis.', 1),
-  ('consoles', 'Consoles', 'Des expériences de jeu nouvelle génération.', 2),
-  ('audio', 'Audio', 'Un son immersif où que vous soyez.', 3),
-  ('accessoires', 'Accessoires', 'Les détails qui changent tout.', 4)
+  ('smartphones', 'iPhone', 'Prodotti scelti per la vita quotidiana.', 1),
+  ('consoles', 'Console', 'Esperienze di gioco di nuova generazione.', 2),
+  ('audio', 'Audio', 'Audio immersivo ovunque tu sia.', 3),
+  ('accessoires', 'Accessori', 'I dettagli che fanno la differenza.', 4)
 on conflict (slug) do update set name = excluded.name, description = excluded.description, sort_order = excluded.sort_order;
 
 insert into public.products (category_id, slug, name, subtitle, description, price, compare_at_price, image_url, featured, active)
 select c.id, seed.slug, seed.name, seed.subtitle, seed.description, seed.price, seed.compare_at_price, seed.image_url, seed.featured, true
 from (values
-  ('iphone-16-pro', 'iPhone 16 Pro', 'Titane naturel · Puce A18 Pro', 'La puissance Pro dans un design en titane. Un système caméra avancé, un écran immersif et une autonomie pensée pour suivre votre journée.', 1229::numeric, 1329::numeric, '/images/iphone-16-pro.png', true, 'smartphones'),
-  ('iphone-16', 'iPhone 16', 'Bleu outremer · 128 Go', 'Une expérience iPhone fluide dans un format léger, avec une puce performante, un superbe écran et une nouvelle façon de capturer vos moments.', 969::numeric, 999::numeric, '/images/iphone-16.jpg', true, 'smartphones'),
-  ('playstation-5-slim', 'PlayStation 5 Slim', 'L’expérience nouvelle génération', 'Des chargements ultra-rapides, des mondes immersifs et une manette DualSense pour ressentir chaque action.', 449::numeric, 499::numeric, '/images/ps5-console.png', true, 'consoles'),
-  ('manette-dualsense', 'Manette DualSense', 'Midnight Black · PS5', 'Ressentez l’action grâce au retour haptique, aux gâchettes adaptatives et à une prise en main confortable.', 74.99::numeric, 79.99::numeric, '/images/dualsense-black.jpg', true, 'accessoires'),
-  ('airpods-pro-2', 'AirPods Pro 2', 'Audio immersif · USB-C', 'Une réduction active du bruit, un mode Transparence adaptatif et un son détaillé pour vous accompagner partout.', 279::numeric, 299::numeric, '/images/airpods-pro.jpg', true, 'audio'),
-  ('adaptateur-usb-c-20w', 'Adaptateur USB-C 20 W', 'Compact · Charge rapide', 'Un adaptateur secteur compact pour recharger rapidement les appareils compatibles.', 25.99::numeric, null::numeric, '/images/iphone-charger.jpg', false, 'accessoires')
+  ('iphone-16-pro', 'iPhone 16 Pro', 'Titanio naturale · Chip A18 Pro', 'Potenza Pro in un design in titanio. Fotocamera evoluta, display immersivo e autonomia pensata per tutta la giornata.', 1229::numeric, 1329::numeric, '/images/iphone-16-pro.png', true, 'smartphones'),
+  ('iphone-16', 'iPhone 16', 'Blu oltremare · 128 GB', 'Un’esperienza iPhone fluida in un formato leggero, con un chip potente, uno splendido display e un nuovo modo di catturare i tuoi momenti.', 969::numeric, 999::numeric, '/images/iphone-16.jpg', true, 'smartphones'),
+  ('playstation-5-slim', 'PlayStation 5 Slim', 'L’esperienza di nuova generazione', 'Caricamenti rapidissimi, mondi immersivi e un controller DualSense per vivere ogni azione.', 449::numeric, 499::numeric, '/images/ps5-console.png', true, 'consoles'),
+  ('manette-dualsense', 'Controller DualSense', 'Midnight Black · PS5', 'Vivi l’azione grazie al feedback aptico, ai grilletti adattivi e all’impugnatura ergonomica.', 74.99::numeric, 79.99::numeric, '/images/dualsense-black.jpg', true, 'accessoires'),
+  ('airpods-pro-2', 'AirPods Pro 2', 'Audio immersivo · USB-C', 'Cancellazione attiva del rumore, modalità Trasparenza adattiva e suono dettagliato ovunque tu vada.', 279::numeric, 299::numeric, '/images/airpods-pro.jpg', true, 'audio'),
+  ('adaptateur-usb-c-20w', 'Alimentatore USB-C da 20 W', 'Compatto · Ricarica rapida', 'Un alimentatore compatto per ricaricare rapidamente i dispositivi compatibili.', 25.99::numeric, null::numeric, '/images/iphone-charger.jpg', false, 'accessoires')
 ) as seed(slug, name, subtitle, description, price, compare_at_price, image_url, featured, category_slug)
 join public.categories c on c.slug = seed.category_slug
 on conflict (slug) do nothing;
@@ -295,24 +295,24 @@ on conflict (slug) do nothing;
 insert into public.product_variants (product_id, name, value, price_delta, stock, sku)
 select p.id, seed.variant_name, seed.variant_value, seed.price_delta, seed.stock, seed.sku
 from (values
-  ('iphone-16-pro','Stockage','128 Go',0::numeric,4,'NOVA-IP16P-128'),
-  ('iphone-16-pro','Stockage','256 Go',150::numeric,5,'NOVA-IP16P-256'),
-  ('iphone-16-pro','Stockage','512 Go',400::numeric,3,'NOVA-IP16P-512'),
-  ('iphone-16','Stockage','128 Go',0::numeric,10,'NOVA-IP16-128'),
-  ('iphone-16','Stockage','256 Go',130::numeric,8,'NOVA-IP16-256'),
-  ('playstation-5-slim','Édition','Digital',0::numeric,3,'NOVA-PS5-DIG'),
-  ('playstation-5-slim','Édition','Avec lecteur',100::numeric,5,'NOVA-PS5-DISC'),
-  ('manette-dualsense','Coloris','Midnight Black',0::numeric,12,'NOVA-DS-BLK'),
-  ('manette-dualsense','Coloris','Blanc',0::numeric,9,'NOVA-DS-WHT'),
-  ('airpods-pro-2','Boîtier','USB-C',0::numeric,15,'NOVA-APP2-USBC'),
-  ('adaptateur-usb-c-20w','Coloris','Blanc',0::numeric,34,'NOVA-USB20-WHT')
+  ('iphone-16-pro','Capacità','128 GB',0::numeric,4,'NOVA-IP16P-128'),
+  ('iphone-16-pro','Capacità','256 GB',150::numeric,5,'NOVA-IP16P-256'),
+  ('iphone-16-pro','Capacità','512 GB',400::numeric,3,'NOVA-IP16P-512'),
+  ('iphone-16','Capacità','128 GB',0::numeric,10,'NOVA-IP16-128'),
+  ('iphone-16','Capacità','256 GB',130::numeric,8,'NOVA-IP16-256'),
+  ('playstation-5-slim','Edizione','Digital',0::numeric,3,'NOVA-PS5-DIG'),
+  ('playstation-5-slim','Edizione','Con lettore',100::numeric,5,'NOVA-PS5-DISC'),
+  ('manette-dualsense','Colore','Midnight Black',0::numeric,12,'NOVA-DS-BLK'),
+  ('manette-dualsense','Colore','Bianco',0::numeric,9,'NOVA-DS-WHT'),
+  ('airpods-pro-2','Custodia','USB-C',0::numeric,15,'NOVA-APP2-USBC'),
+  ('adaptateur-usb-c-20w','Colore','Bianco',0::numeric,34,'NOVA-USB20-WHT')
 ) as seed(product_slug, variant_name, variant_value, price_delta, stock, sku)
 join public.products p on p.slug = seed.product_slug
 on conflict (product_id, name, value) do nothing;
 
 insert into public.store_settings (key, value) values
   ('store_name', '"Nova"'::jsonb),
-  ('announcement', '"La technologie, bien choisie."'::jsonb),
+  ('announcement', '"Tecnologia scelta con cura."'::jsonb),
   ('support_email', '"bonjour@nova.example"'::jsonb)
 on conflict (key) do nothing;
 

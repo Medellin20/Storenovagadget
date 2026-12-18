@@ -8,7 +8,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) return { title: "Produit introuvable" };
+  if (!product) return { title: "Prodotto non trovato" };
   return { title: product.name, description: product.subtitle, openGraph: { title: `${product.name} · Nova`, description: product.subtitle, images: [product.imageUrl] } };
 }
 

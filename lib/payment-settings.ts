@@ -19,13 +19,13 @@ export const paymentSettingsSchema = z.object({
   payment_url: z.string().trim().max(2000).default(""),
 }).superRefine((value, context) => {
   const issue = (path: string, message: string) => context.addIssue({ code: "custom", path: [path], message });
-  if (value.payment_iban && !isValidIban(value.payment_iban)) issue("payment_iban", "IBAN invalide.");
-  if (value.payment_bic && !/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(value.payment_bic)) issue("payment_bic", "BIC invalide.");
+  if (value.payment_iban && !isValidIban(value.payment_iban)) issue("payment_iban", "IBAN non valido.");
+  if (value.payment_bic && !/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(value.payment_bic)) issue("payment_bic", "BIC non valido.");
   if (value.payment_url) {
     try { const url = new URL(value.payment_url); if (url.protocol !== "https:" || url.username || url.password) throw new Error(); }
-    catch { issue("payment_url", "Le lien de paiement doit être une URL HTTPS valide."); }
+    catch { issue("payment_url", "Il link di pagamento deve essere un URL HTTPS valido."); }
   }
-  if (value.payment_mode === "link" && !value.payment_url) issue("payment_url", "Renseignez le lien de paiement.");
-  if (value.payment_mode === "rib" && (value.payment_iban || value.payment_bic || value.payment_account_holder) && (!value.payment_iban || !value.payment_bic || !value.payment_account_holder)) issue("payment_iban", "Renseignez le titulaire, l’IBAN et le BIC.");
+  if (value.payment_mode === "link" && !value.payment_url) issue("payment_url", "Inserisci il link di pagamento.");
+  if (value.payment_mode === "rib" && (value.payment_iban || value.payment_bic || value.payment_account_holder) && (!value.payment_iban || !value.payment_bic || !value.payment_account_holder)) issue("payment_iban", "Inserisci intestatario, IBAN e BIC.");
 });
 export type PaymentSettings = z.infer<typeof paymentSettingsSchema>;

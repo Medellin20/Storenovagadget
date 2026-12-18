@@ -1,5 +1,6 @@
 "use client";
 
+import { italianText } from "@/lib/italian";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { CartLine, Product, Variant } from "@/lib/types";
 
@@ -23,7 +24,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored) setLines(JSON.parse(stored) as CartLine[]);
+      if (stored) setLines((JSON.parse(stored) as CartLine[]).map(({ product, variant, quantity }) => ({
+        product: { ...product, name: italianText(product.name) },
+        variant: { ...variant, name: italianText(variant.name), value: italianText(variant.value) },
+        quantity,
+      })));
     } catch { window.localStorage.removeItem(STORAGE_KEY); }
     setReady(true);
   }, []);
@@ -62,6 +67,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCart() {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart doit être utilisé dans CartProvider.");
+  if (!context) throw new Error("useCart deve essere usato in CartProvider.");
   return context;
 }
